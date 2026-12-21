@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery 應用 Q&A - 4B255002 施宇哲</title>
+  <!-- 引入 W3.CSS 樣式表 -->
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <!-- 引入 Font Awesome 4 圖示 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <!-- 步驟 4：引入 jQuery 3.7.1 函式庫 -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <style>
+    body {
+      background-color: #f4f6f9;
+      font-family: "Microsoft JhengHei", sans-serif;
+    }
+    /* 置中正方形感主容器 */
+    .main-box {
+      max-width: 750px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    /* 問題區塊：加入手指游標提示可點擊 */
+    .question-box {
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .question-box:hover {
+      opacity: 0.85;
+    }
+    /* 答案區塊：預設隱藏 */
+    .answer-box {
+      display: none;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+  </style>
+
+  <!-- 步驟 5：設定各元件的觸發事件及處理程序 -->
+  <script>
+    $(document).ready(function(){
+      $("#q1").click(function(){
+        $("#a1").slideToggle("slow");
+      });
+      $("#q2").click(function(){
+        $("#a2").slideToggle("slow");
+      });
+      $("#q3").click(function(){
+        $("#a3").slideToggle("slow");
+      });
+    });
+  </script>
+</head>
+<body>
+
+  <div class="main-box w3-card-4">
+    <!-- 網頁橫幅與標題（含姓名學號） -->
+    <header class="w3-container w3-teal w3-center w3-padding-32">
+      <h2><i class="fa fa-question-circle"></i> 電商購物常見問題 Q&amp;A</h2>
+      <p class="w3-opacity">jQuery slideToggle 動畫應用練習</p>
+      <span class="w3-tag w3-white w3-text-teal w3-round w3-padding-small">
+        班級：電商四甲 ｜ 學號：4B255002 ｜ 姓名：施宇哲
+      </span>
+    </header>
+
+    <!-- 內容區塊 -->
+    <div class="w3-container w3-padding-24">
+      <p class="w3-text-grey w3-center w3-small">
+        <i class="fa fa-hand-pointer-o"></i> 請點選下方問題以展開或收合答案
+      </p>
+
+      <!-- 問題與答案 1 (使用 W3.CSS Note 樣式) -->
+      <div id="q1" class="w3-panel w3-pale-blue w3-leftbar w3-border-blue w3-padding question-box">
+        Q1：下單後多久可以收到商品？ <i class="fa fa-chevron-down w3-right w3-margin-top"></i>
+      </div>
+      <div id="a1" class="w3-panel w3-light-grey w3-border w3-round w3-padding-16 answer-box">
+        <p class="w3-margin-left">
+          <i class="fa fa-check-circle w3-text-blue"></i> <strong>答案：</strong><br>
+          現貨商品於付款完成後，將於 <strong>1 至 2 個工作日</strong>內寄出。<br>
+          超商取貨約 2～3 天送達指定門市，宅配則約 1～2 天送達指定地址（不含例假日）。
+        </p>
+      </div>
+
+      <!-- 問題與答案 2 (使用 W3.CSS Alert 樣式 + Quote 引用樣式) -->
+      <div id="q2" class="w3-panel w3-pale-green w3-leftbar w3-border-green w3-padding question-box">
+        Q2：收到商品後如果尺寸不合，可以退換貨嗎？ <i class="fa fa-chevron-down w3-right w3-margin-top"></i>
+      </div>
+      <div id="a2" class="w3-panel w3-light-grey w3-border w3-round w3-padding-16 answer-box">
+        <blockquote class="w3-panel w3-leftbar w3-white w3-padding">
+          <p class="w3-serif">
+            <i>「所有商品皆享有 7 天鑑賞期（非試用期）。只要保持商品全新未拆封、吊牌完整且包裝齊全，皆可於系統申請免費退換貨。」</i>
+          </p>
+        </blockquote>
+      </div>
+
+      <!-- 問題與答案 3 (使用 W3.CSS Pale-yellow Note 樣式) -->
+      <div id="q3" class="w3-panel w3-pale-yellow w3-leftbar w3-border-amber w3-padding question-box">
+        Q3：目前平台提供哪些付款方式？ <i class="fa fa-chevron-down w3-right w3-margin-top"></i>
+      </div>
+      <div id="a3" class="w3-panel w3-light-grey w3-border w3-round w3-padding-16 answer-box">
+        <ul class="w3-ul">
+          <li><i class="fa fa-credit-card w3-text-amber"></i> 信用卡一次付清 / 分期付款</li>
+          <li><i class="fa fa-university w3-text-amber"></i> ATM 虛擬帳號轉帳</li>
+          <li><i class="fa fa-truck w3-text-amber"></i> 超商取貨付款（7-11、全家）</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 頁尾（再次標示姓名學號與學校資訊） -->
+    <footer class="w3-container w3-teal w3-center w3-padding-16 w3-small">
+      <p>南臺科技大學 電子商務系 ｜ 電商四甲 4B255002 施宇哲</p>
+    </footer>
+  </div>
+
+</body>
+</html>
